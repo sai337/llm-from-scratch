@@ -28,7 +28,7 @@ This project is that template. Change only `config.yaml` and `data/input.txt` to
 
 ## Who this is for
 
-You are a Senior AI/ML Architect who spent 8 years as a DevOps engineer building CI/CD pipelines:
+You come from DevOps and have built CI/CD pipelines:
 
 ```
 git clone → build (Maven) → unit tests → quality checks (SonarQube)
@@ -115,6 +115,7 @@ llm-from-scratch/
 ├── GPU-CORES-AND-KERNELS.md   ← what a GPU core and a kernel are, and which kernels run your model
 ├── VIDEO.md                   ← the Karpathy video, chapter by chapter
 ├── .kiro/steering/project.md  ← rules, plan and expected results for the Kiro coding agent (hidden folder)
+├── .githooks/pre-push         ← stops a push that contains private words or keys
 ├── PROGRESS.md                ← which step we are on, and what was measured
 ├── LEARNING-LOG.md            ← my own answers, one entry per step
 ├── REVIEW-NOTES.md            ← what the review found, and what is still open
@@ -480,6 +481,13 @@ git clone https://github.com/sai337/llm-from-scratch.git
 cd llm-from-scratch
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt warp-lang
+```
+
+**This repo is public.** Before the first push, switch on the guard. It stops any push that contains a word from your own private list, which stays on your machine:
+
+```bash
+git config core.hooksPath .githooks
+nano ~/.private-words      # company names, domains, internal names: one per line
 ```
 
 Then open this folder in Kiro. Progress lives in `PROGRESS.md`; every finished step is pushed, so the work can be reviewed from GitHub.

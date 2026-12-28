@@ -1,0 +1,38 @@
+#!/bin/sh
+# Stops a push that contains a private word or something shaped like a key.
+#
+# The words live in ~/.private-words, one per line, OUTSIDE the repo: a list of
+# names to hide must never be published itself. Lines starting with # are ignored.
+# Switch this on once per clone:  git config core.hooksPath .githooks
+
+list="$HOME/.private-words"
+words=$(mktemp) && found=$(mktemp) || exit 1
+trap 'rm -f "$words" "$found"' EXIT
+grep -v '^[[:space:]]*#' "$list" 2>/dev/null | grep '[^[:space:]]' > "$words"
+if [ ! -s "$words" ]; then
+    echo "PUSH STOPPED: put your private words in $list, one per line." >&2
+    exit 1
+fi
+keys='AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{30,}|BEGIN [A-Z ]*PRIVATE KEY'
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_sha" in *[!0]*) ;; *) continue ;; esac      # deleting a branch
+    if git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+        commits=$(git rev-list "$remote_sha..$local_sha")
+    else
+        commits=$(git rev-list "$local_sha" --not --remotes)
+    fi
+    for c in $commits; do
+        # Author, message, file names and ADDED lines. Removing a word is fine.
+        git show -m -U0 --format='%an <%ae>%n%cn <%ce>%n%B' "$c" |
+            grep -v -e '^-' -e '^@@' > "$found.all"
+        { grep -iF -f "$words" "$found.all"; grep -E -e "$keys" "$found.all"; } > "$found"
+        rm -f "$found.all"
+        if [ -s "$found" ]; then
+            echo "PUSH STOPPED: commit $(git rev-parse --short "$c") contains:" >&2
+            cut -c1-160 "$found" | head -5 >&2
+            exit 1
+        fi
+    done
+done
+exit 0

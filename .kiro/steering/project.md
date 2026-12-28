@@ -12,7 +12,7 @@ A small GPT built from scratch in PyTorch, one file per stage, for one person le
 
 ## The owner
 
-Sai: strong in DevOps and architecture, new to the theory. Explain in plain words, one idea at a time. Compare with CI/CD when it truly fits, and say where the comparison breaks.
+Comes from DevOps and architecture. Explain from first principles, in plain words, one idea at a time. Compare with CI/CD when it truly fits, and say where the comparison breaks.
 
 ## The working loop (follow it for every step)
 
@@ -39,11 +39,13 @@ If a session ends in the middle of a step, set its status to `doing`, write what
 
 ## Git rules
 
-- The owner has approved committing and pushing to `main` of this private repo after each finished step. Anything else (new branches, other repos, making it public) needs a yes first.
+- **This repo is public. Anyone can read every commit, forever, even after a later commit deletes the text.**
+- The owner has approved committing and pushing to `main` of this repo after each finished step. Anything else (new branches, other repos) needs a yes first.
+- Before the first push, `git config core.hooksPath` must say `.githooks` and `~/.private-words` must exist. If not, stop and ask the owner to set them up. Never print that file, copy it into the repo, or skip the check with `--no-verify`.
 - One commit per step, starting with its ID: `A1: tokenizer check, 65 characters`. Fixes from the review: `Fix review 3: ...`.
-- Before the first commit, run `git config user.name` and `git config user.email`. They must be the owner's personal GitHub identity, not a work one. If not, stop and ask.
+- Before the first commit, run `git config user.name` and `git config user.email`. They must be the owner's personal GitHub identity, never a work address. If not, stop and ask.
 - No co-author lines and no mention of AI tools in commit messages.
-- Before each push, read `git status` and the diff. No models, keys, passwords, company names or internal data.
+- Before each push, read `git status` and the diff. No models, keys, passwords, company names, colleagues' names, internal data, or paths that show the computer's user name. If the owner's answer in `LEARNING-LOG.md` mentions work, replace it with "a company" and show them the new wording.
 - Never force push, and never rewrite pushed history. If a push is rejected, pull first; if that conflicts, stop and ask.
 
 ## Never do these

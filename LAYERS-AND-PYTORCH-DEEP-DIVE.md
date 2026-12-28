@@ -4,8 +4,8 @@
 "Let's build GPT: from scratch, in code, spelled out" guide
 (Jan 17, 2023, 1:56:39, 30 chapters — see `VIDEO.md`).
 
-**Who this is for:** Sai — Senior AI/ML Architect, 8 years as a DevOps
-engineer building CI/CD pipelines. You already know the pipeline
+**Who this is for:** someone from DevOps who has built CI/CD
+pipelines and is learning LLMs. You already know the pipeline
 picture: `git clone → build (Maven) → unit tests → quality checks
 (SonarQube) → Docker image → push to Artifactory → vulnerability scan
 → deploy if the gates pass`. This document answers the questions that
@@ -616,7 +616,7 @@ exception, not the standard GPT design.
 **WHY:** Once the identical-block design works, engineers start
 specialising layers to save compute or memory.
 
-**HOW DEEP:** Know the two examples Sai has already calculated:
+**HOW DEEP:** Know these two worked examples:
 
 - **Gemma 4:** 50 sliding-window attention layers (16 KV heads)
   plus 10 global attention layers (4 KV heads). Sliding layers
@@ -868,8 +868,8 @@ The inputs do.
 - The BPE trainer is `src/12_bpe_tokenizer.py` (added Dec 27, 2026).
   Switch it on with `vocab_type: bpe` in `config.yaml`.
 - Gemma 4 layer counts (50 sliding-window layers, 16 KV heads;
-  10 global layers, 4 KV heads) are from Sai's own Oct 3, 2026
-  KV-cache calculation, not from this project's code.
+  10 global layers, 4 KV heads) are from a separate KV-cache
+  calculation, not from this project's code.
 - Full 5,000-step training has not been run on this project. The
   tiny smoke test and the 3,000-step `--night` run have
   (validation loss 1.63).

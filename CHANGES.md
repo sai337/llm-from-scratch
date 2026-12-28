@@ -11,6 +11,7 @@
 - New: `src/13_gpu_kernels.py`, `src/14_kernel_exercises.py`, `GPU-CORES-AND-KERNELS.md`, `visuals/gpu-kernel-visual.html`.
 - New: `.kiro/steering/project.md`, so the Kiro agent works one step at a time and stops for review.
 - New: `PROGRESS.md`, `LEARNING-LOG.md` and `REVIEW-NOTES.md` track the work between machines and reviews.
+- New: `.githooks/pre-push` stops a push that contains private words or keys.
 
 **Docs**
 - `VIDEO.md`: 23 of the 30 chapter titles were wrong. Now taken from the video description.

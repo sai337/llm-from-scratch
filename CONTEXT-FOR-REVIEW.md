@@ -1,10 +1,10 @@
 # Context for Review — LLM From Scratch Template
 
-> This document is written so it can be shared as-is with Claude or ChatGPT to review the work in this project. It contains only project-relevant context. No personal, family, immigration, financial, or compensation details are included.
+> Share this file with a reviewer to give them the background on this project.
 
-## Who I am (professionally)
+## My background
 
-I am Sai, a Senior AI/ML Architect based in Denver. Before moving into AI/ML architecture, I spent about 8 years as a DevOps engineer. I built CI/CD pipelines end to end: git clone → build (Maven) → unit tests → quality checks (SonarQube) → Docker image build → push to Artifactory → vulnerability scan → deploy if the gates pass.
+I come from DevOps, where I built CI/CD pipelines end to end: git clone → build (Maven) → unit tests → quality checks (SonarQube) → Docker image build → push to Artifactory → vulnerability scan → deploy if the gates pass.
 
 ## How I learn
 
