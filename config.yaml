@@ -1,0 +1,67 @@
+# config.yaml — the ONE place to change everything
+# ------------------------------------------------
+# Edit a number here, re-run `python train_gpt.py`, and the whole
+# project follows. No need to hunt through the code for magic numbers.
+#
+# Defaults = the "tiny GPT" from Karpathy's "Let's build GPT" video:
+# a small transformer that learns to write Shakespeare-like text.
+# That size needs a GPU. On a CPU use `--night` (minutes) or `--tiny` (seconds).
+
+# --- Data ---------------------------------------------------------------
+data_path: data/input.txt   # plain .txt file, one long piece of text
+vocab_type: char            # char = one token per character (01_tokenizer.py)
+                            # bpe  = learned word-pieces (run 12_bpe_tokenizer.py first)
+bpe_vocab_path: data/bpe_vocab.json
+
+# --- Model shape --------------------------------------------------------
+block_size: 256    # context length: how many characters the model looks back at
+batch_size: 64     # how many sequences are trained at once
+n_embd: 384        # width of every vector inside the model
+n_head: 6          # attention heads (384 / 6 = 64 numbers per head)
+n_layer: 6         # how many transformer Blocks are stacked
+dropout: 0.2       # randomly switch off 20% of neurons while training (fights overfitting)
+n_kv_heads: 6      # KV heads for grouped-query attention (see 05_multihead_and_kv.py)
+                   # = n_head means plain multi-head attention; fewer = GQA, 1 = MQA
+
+fused_attention: 0 # 1 = same maths as one ready-made kernel (step 13). Saves memory;
+                   # on a CPU only when dropout is 0
+
+# --- Training -----------------------------------------------------------
+learning_rate: 0.0003   # 3e-4, step size for AdamW
+weight_decay: 0.01      # gentle pull on weights toward zero (regularisation)
+max_iters: 5000         # how many training steps to run
+eval_interval: 500      # check the validation loss every 500 steps
+eval_iters: 200         # how many batches to average when estimating loss
+grad_clip: 1.0          # cap the gradient size so one bad batch can't blow up training
+
+# --- One-evening run on a laptop CPU --------------------------------------
+# `python train_gpt.py --night` uses these. Same model, smaller numbers.
+# The full config above really wants a GPU (see RUNBOOK.md, step 7).
+night:
+  block_size: 64
+  batch_size: 32
+  n_embd: 128
+  n_head: 4
+  n_kv_heads: 4
+  n_layer: 4
+  dropout: 0.0
+  learning_rate: 0.001
+  max_iters: 3000
+  eval_interval: 250
+  eval_iters: 50
+
+# --- Smoke test ---------------------------------------------------------
+# `python train_gpt.py --tiny` uses these instead of the values above.
+# 20 steps, tiny model, CPU-friendly — just to prove the wiring works.
+tiny:
+  block_size: 64
+  batch_size: 32
+  n_embd: 64
+  n_head: 4
+  n_kv_heads: 4   # must divide n_head evenly (default 6 does not divide 4)
+  n_layer: 2
+  dropout: 0.0
+  learning_rate: 0.001
+  max_iters: 20
+  eval_interval: 10
+  eval_iters: 10

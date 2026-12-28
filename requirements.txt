@@ -1,0 +1,7 @@
+# PyTorch builds and trains the model. NumPy is only for src/11 (maths by hand).
+# (config.yaml is read by a tiny built-in parser in train_gpt.py,
+# so you don't even need PyYAML.)
+torch
+numpy
+# Optional, for src/13 and src/14 (GPU kernels; also runs on a CPU):
+#   pip install warp-lang
